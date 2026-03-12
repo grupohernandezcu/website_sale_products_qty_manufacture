@@ -1,0 +1,189 @@
+<section class="oe_container" style="padding: 24px 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h2 class="oe_slogan" style="color: #1f6f8b; margin-bottom: 8px">
+      Website Sale Product Qty Manufacture
+    </h2>
+    <h3 class="oe_slogan" style="margin-top: 0; color: #444; font-weight: 500">
+      Adds manufacturable BoM quantity to available stock on your website store
+    </h3>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 0 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h4 style="color: #1f6f8b">Overview</h4>
+    <p style="font-size: 16px; line-height: 1.6; color: #333">
+      This module extends the available quantity on product pages and in
+      the shopping cart by <strong>adding the manufacturable quantity</strong>
+      (calculated from BoM component stock) to the existing free stock.
+      Customers always see the real total of units they can obtain: those
+      already in stock <strong>plus</strong> those that can be manufactured
+      immediately with available components.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 0 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h4 style="color: #1f6f8b">Key Features</h4>
+    <ul
+      style="font-size: 16px; line-height: 1.7; color: #333; padding-left: 20px"
+    >
+      <li>
+        <strong>Summed Available Quantity:</strong> The quantity shown to the
+        customer is <em>free stock + manufacturable from BoM</em>, never just
+        raw warehouse stock
+      </li>
+      <li>
+        <strong>Transparent to the Customer:</strong> No extra field or label is
+        added — the existing availability indicator already reflects the real
+        total
+      </li>
+      <li>
+        <strong>Cart &amp; Product Page:</strong> Both the product page
+        availability check and the shopping cart quantity validation use the
+        combined figure
+      </li>
+      <li>
+        <strong>Multi-variant Support:</strong> Works with both single and
+        multi-variant products
+      </li>
+      <li>
+        <strong>Warehouse-aware:</strong> Manufacturing potential is calculated
+        per selected warehouse
+      </li>
+      <li>
+        <strong>Stock Notifications:</strong> Out-of-stock notifications respect
+        the combined quantity so alerts only fire when truly unavailable
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 0 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h4 style="color: #1f6f8b">How It Works</h4>
+    <p style="font-size: 16px; line-height: 1.6; color: #333">
+      The module overrides the standard availability calculation with the
+      following formula:
+    </p>
+    <p style="text-align: center; margin: 12px 0">
+      <code style="background: #f0f4f8; padding: 8px 16px; border-radius: 4px; font-size: 15px">
+        available_qty = free_stock + qty_manufacturable_from_BoM
+      </code>
+    </p>
+    <p style="font-size: 16px; line-height: 1.6; color: #333">
+      The manufacturable quantity is provided by the dependency module
+      <strong>Products Qty Manufacture</strong>: it reads the configured BoM,
+      checks component stock and returns how many finished units can be produced
+      right now.
+    </p>
+    <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 0">
+      <strong>Example:</strong> product has 3 units in stock; BoM components
+      allow manufacturing 7 more → the website shows <strong>10 available
+      units</strong>.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 0 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h4 style="color: #1f6f8b">Configuration</h4>
+    <ol
+      style="font-size: 16px; line-height: 1.7; color: #333; padding-left: 20px"
+    >
+      <li>Install <strong>Products Qty Manufacture</strong> first (see dependency below).</li>
+      <li>Install this module.</li>
+      <li>Open a storable product and assign its
+        <strong>BoM for manufacture stock calculation</strong> field
+        (added by the dependency module).
+      </li>
+      <li>
+        No further setup needed — the website availability counter will
+        automatically reflect <em>free stock + manufacturable quantity</em>.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section
+  class="oe_container"
+  style="padding: 8px 0 0 0; background-color: #f5f9fc; margin: 16px 0"
+>
+  <div
+    class="oe_row oe_spaced"
+    style="max-width: 980px; margin: 0 auto; padding: 16px 0"
+  >
+    <h4 style="color: #d32f2f; margin-top: 0">⚠️ Required Dependencies</h4>
+    <p
+      style="
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+        margin-bottom: 12px;
+      "
+    >
+      This module requires the following module to be installed first:
+    </p>
+    <div
+      style="
+        background-color: #fff3e0;
+        border-left: 4px solid #ff9800;
+        padding: 12px 16px;
+        margin-bottom: 12px;
+      "
+    >
+      <p style="margin: 0; font-size: 16px; color: #333">
+        <strong>📦 Products Qty Manufacture</strong><br />
+        <span style="font-size: 14px; color: #666">
+          Core module that calculates manufacturable quantity based on BoM
+          component stock
+        </span>
+      </p>
+    </div>
+    <p style="text-align: center; margin: 16px 0">
+      <a
+        href="https://apps.odoo.com/apps/modules/16.0/products_qty_manufacture"
+        target="_blank"
+        style="
+          display: inline-block;
+          background-color: #1f6f8b;
+          color: white;
+          padding: 12px 24px;
+          text-decoration: none;
+          border-radius: 4px;
+          font-size: 15px;
+          font-weight: 600;
+          transition: background-color 0.2s;
+        "
+      >
+        🔗 Download Products Qty Manufacture from Odoo App Store
+      </a>
+    </p>
+    <p style="font-size: 14px; color: #666; margin: 0">
+      After installing the dependency module, proceed to install this module for
+      full website integration.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container" style="padding: 8px 0 18px 0">
+  <div class="oe_row oe_spaced" style="max-width: 980px; margin: 0 auto">
+    <h4 style="color: #1f6f8b">Support</h4>
+    <p
+      style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 6px"
+    >
+      Company: Grupo Hernandez S.U.R.L
+    </p>
+    <p style="font-size: 16px; line-height: 1.6; color: #333; margin: 0">
+      Website:
+      <a href="https://grupohernandez.cu" target="_blank"
+        >https://grupohernandez.cu</a
+      ><br />
+      Email:
+      <a href="mailto:comercial@grupohernandez.cu"
+        >comercial@grupohernandez.cu</a
+      >
+    </p>
+  </div>
+</section>
